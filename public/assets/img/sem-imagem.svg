@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <rect width="900" height="620" fill="#eef2f6"/>
+  <g fill="none" stroke="#9aa9b8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="300" y="175" width="300" height="230" rx="18"/>
+    <circle cx="390" cy="250" r="28"/>
+    <path d="M315 365l100-95 75 70 55-48 40 73z"/>
+  </g>
+  <text x="450" y="475" text-anchor="middle" fill="#627386" font-family="Arial,sans-serif" font-size="28">Sem imagem cadastrada</text>
+</svg>

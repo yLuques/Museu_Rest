@@ -1,0 +1,49 @@
+.category-page { padding-top: 24px; }
+.category-toolbar { padding-bottom: 17px; border-bottom: 1px solid var(--acervo-borda); }
+.back-link { color: #6e7a91; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.back-link:hover { color: var(--acervo-azul); }
+.category-intro { padding: 29px 0 25px; }
+.category-intro .page-title { margin-top: 10px; color: #17233a; font-family: 'Inter', sans-serif; font-size: clamp(29px, 3.1vw, 38px); font-weight: 500; letter-spacing: -.045em; }
+.category-intro .page-lead { max-width: 820px; font-size: 13px; }
+.category-filters { padding: 17px 0; border-bottom: 1px solid var(--acervo-borda); }
+.category-pills { gap: 5px; }
+.category-pills .nav-link { padding: 8px 14px; border-radius: 999px; color: #68748c; font-size: 10px; font-weight: 700; }
+.category-pills .nav-link:hover { background: #eef2ff; color: var(--acervo-azul); }
+.category-pills .nav-link.active { background: var(--acervo-azul); color: #fff; }
+.sort-control label { white-space: nowrap; font-size: 10px !important; }
+.sort-control .form-select { width: 170px; min-height: 35px; padding-top: 6px; padding-bottom: 6px; font-size: 10px; }
+.category-grid-section { margin-top: 28px; }
+.category-item-card .card-img-top { height: 218px; }
+.category-item-card .card-body { min-height: 125px; padding: 17px 18px 13px; }
+.category-item-card .card-title { color: #17233a; font-size: 13px; }
+.category-item-card .card-text { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.category-item-card .card-footer { min-height: 55px; padding: 8px 16px; }
+.category-item-card .card-footer .btn-link { color: var(--acervo-azul); font-size: 10px; font-weight: 800; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.category-item-card .card-footer .btn-light { width: 30px; height: 30px; padding: 4px; border: 0; background: transparent; color: #8792a6; }
+.category-item-card .card-footer .btn-light:hover { background: #f0f3fa; color: var(--acervo-azul); }
+.category-pagination { margin-top: 28px; padding: 18px 0 0; border-top: 1px solid var(--acervo-borda); color: #7e899e; font-size: 10px; }
+.pagination { gap: 5px; }
+.pagination .page-link { display: flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; border: 1px solid #e0e6f1; border-radius: 50% !important; background: #fff; color: #7f8ba2; font-size: 10px; }
+.pagination .page-item.active .page-link { border-color: var(--acervo-azul); background: var(--acervo-azul); color: #fff; }
+.pagination .page-item.disabled .page-link { opacity: .45; }
+.detail-mini { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--acervo-borda); border-radius: 10px; background: #f8f9fd; }
+.detail-mini strong { color: var(--acervo-azul-escuro); font-size: 12px; }
+@media (max-width: 767.98px) {
+  .category-intro { padding: 24px 0 18px; }
+  .category-filters { align-items: stretch !important; flex-direction: column; }
+  .category-pills { flex-wrap: wrap; }
+  .sort-control { justify-content: space-between; }
+  .sort-control .form-select { flex: 1; max-width: 220px; }
+  .category-item-card .card-img-top { height: 205px; }
+  .category-pagination { align-items: start !important; flex-direction: column; }
+}
+
+
+/* Capas próprias das categorias (independentes das mídias dos itens). */
+.category-cover-image { width: 100%; height: 218px; display: block; object-fit: cover; background: #f1f4fa; }
+.category-cover-image.is-placeholder { object-fit: contain; padding: 32px; }
+.category-detail-heading { display: flex; align-items: center; gap: 22px; }
+.category-detail-cover { width: 156px; height: 116px; flex: 0 0 auto; object-fit: cover; border-radius: 12px; border: 1px solid var(--acervo-borda); background: #f1f4fa; }
+.category-detail-cover.is-placeholder { object-fit: contain; padding: 18px; }
+.taxonomy-cover-preview { display: block; width: 100%; max-width: 280px; height: 150px; object-fit: cover; border: 1px solid #e3e8f1; border-radius: 10px; background: #f1f4fa; }
+@media (max-width: 575.98px) { .category-detail-heading { align-items: flex-start; flex-direction: column; } .category-detail-cover { width: 100%; max-width: 260px; } }

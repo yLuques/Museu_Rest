@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Sistema demonstrativo de catalogação e consulta do patrimônio histórico-cultural brasileiro." name="description"/>
+<title>Acervo Nacional | Cadastro de peça</title>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Noto+Serif:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/base.css" rel="stylesheet"/>
+<link href="../../assets/css/cadastro.css" rel="stylesheet"/>
+<link href="../../assets/css/api-integration.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="site-header">
+<nav class="navbar navbar-expand-xl">
+<div class="container-fluid px-3 px-xxl-4">
+<a aria-label="Acervo Nacional - página inicial" class="brand-lockup" href="index.html">
+<span class="brand-mark"><i class="bi bi-bank2"></i></span>
+<span><span class="brand-name">Acervo Nacional</span><span class="brand-caption">Patrimônio &amp; memória</span></span>
+</a>
+<button aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu" class="navbar-toggler" data-bs-target="#menuPrincipal" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menuPrincipal">
+<ul class="navbar-nav top-nav mx-xl-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">Início / Busca</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="cadastro-peca.html">Novo Cadastro</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="colecoes.html">Coleções</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="categorias.html">Categorias</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="item.html">Itens Catalogados</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="../usuarios/cadastro.html">Usuários</a>
+</li>
+</ul>
+<div class="profile-lockup">
+<div class="profile-copy">
+<strong>Dra. Helena Vasconcelos</strong><span>Curadoria Geral</span>
+</div>
+<span class="profile-avatar">HV</span>
+<a aria-label="Sair do Acervo" class="logout-link" data-logout="true" href="../acesso/login.html"><i class="bi bi-box-arrow-right"></i> Sair</a>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="page-shell register-page">
+<div class="register-heading d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div>
+<span class="badge rounded-pill badge-soft-gold"><i class="bi bi-patch-check me-1"></i>Sistema oficial de
+            catalogação</span>
+<h1 class="page-title">Cadastro de Peça do Acervo</h1>
+<p class="page-lead">
+            Preencha os dados institucionais da peça para registro formal e
+            indexação no acervo.
+          </p>
+</div>
+<div class="register-actions d-flex gap-2">
+<a class="btn btn-outline-primary" href="index.html">Cancelar</a><button class="btn btn-primary" form="registerForm" type="submit">
+<i class="bi bi-check2-circle me-2"></i>Cadastrar Peça
+          </button>
+</div>
+</div>
+<hr class="register-divider"/>
+<form class="row g-4" id="registerForm" novalidate="">
+<div class="col-12 col-xl-4">
+<section class="panel-card media-panel">
+<div class="panel-title-row">
+<h2><i class="bi bi-camera me-2"></i>Mídia da Peça</h2>
+<span class="card-meta">1 imagem selecionada</span>
+</div>
+<div class="upload-preview">
+<img alt="Pré-visualização da peça selecionada" id="piecePreview" src="/assets/img/sem-imagem.svg"/>
+<div class="upload-overlay">
+<label class="btn btn-light btn-sm" for="pieceImage"><i class="bi bi-arrow-repeat me-1"></i>Substituir imagem
+                  principal</label>
+</div>
+</div>
+<input accept="image/jpeg,image/png,image/tiff" class="form-control visually-hidden" id="pieceImage" type="file"/>
+<p class="upload-help">
+              A pré-visualização do arquivo local é temporária. Para salvar a imagem no registro, informe uma URL pública no campo abaixo.
+              Formatos aceitos: JPG, PNG ou TIFF até 20MB. Recomendamos
+              fotografia sob iluminação neutra.
+            </p>
+</section>
+</div>
+<div class="col-12 col-xl-8">
+<section class="panel-card taxonomy-panel mb-4">
+<div class="row g-3">
+<div class="col-12 col-md-6">
+<div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+<label class="form-label mb-0" for="select-categoria">Categoria <span class="text-danger">*</span></label><button class="btn btn-link btn-sm p-0 text-decoration-none" data-bs-target="#newTaxonomyModal" data-bs-toggle="modal" data-kind="categoria" type="button">
+<i class="bi bi-plus-circle me-1"></i>Nova Categoria
+                  </button>
+</div>
+<select class="form-select" id="select-categoria" required=""><option value="">Carregando categorias...</option></select>
+<div class="form-text">
+                  Selecione apenas uma categoria correspondente à peça.
+                </div>
+</div>
+<div class="col-12 col-md-6">
+<div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+<label class="form-label mb-0" for="select-colecao">Coleção <span class="text-danger">*</span></label><button class="btn btn-link btn-sm p-0 text-decoration-none" data-bs-target="#newTaxonomyModal" data-bs-toggle="modal" data-kind="colecao" type="button">
+<i class="bi bi-plus-circle me-1"></i>Nova Coleção
+                  </button>
+</div>
+<select class="form-select" id="select-colecao" required=""><option value="">Carregando coleções...</option></select>
+<div class="form-text">
+                  Selecione apenas uma coleção de custódia institucional.
+                </div>
+</div>
+</div>
+</section>
+<section class="panel-card general-data-panel">
+<div class="panel-title-row"><h2>Dados Gerais da Peça</h2></div>
+<div class="mb-3">
+<label class="form-label" for="titulo-peca">Título da Peça <span class="text-danger">*</span></label><input class="form-control" id="titulo-peca" placeholder="Ex: Custódia Eucarística em Prata Lavrada" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="descricao-peca">Descrição da Peça <span class="text-danger">*</span></label><textarea class="form-control description-field" id="descricao-peca" placeholder="Insira a descrição formal da peça, suas características visuais e detalhes estéticos..." required="" rows="3">
+Objeto litúrgico executado em prata cinzelada com acabamento em vermeil parcial. Apresenta base polilobada sustentando anjos querubins com resplendor radiado decorado com gemas.</textarea>
+</div>
+<div class="row g-3">
+<div class="col-12 col-md-4">
+<label class="form-label" for="origem-peca">Origem <span class="text-danger">*</span></label><input class="form-control" id="origem-peca" placeholder="Ex: Minas Gerais, Brasil" required="" type="text"/>
+</div>
+<div class="col-12 col-md-4">
+<label class="form-label" for="data-aquisicao">Data de Aquisição <span class="text-danger">*</span></label><input class="form-control" id="data-aquisicao" required="" type="date"/>
+</div>
+<div class="col-12 col-md-4">
+<label class="form-label" for="estado-conservacao">Estado de Conservação
+                  <span class="text-danger">*</span></label><select class="form-select" id="estado-conservacao" required="">
+<option>Excelente</option>
+<option value="Bom">Bom</option>
+<option>Regular</option>
+<option>Em restauração</option>
+<option>Crítico</option>
+</select>
+</div>
+</div>
+</section>
+</div>
+</form>
+</main>
+<div aria-hidden="true" aria-labelledby="newTaxonomyTitle" class="modal fade" id="newTaxonomyModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<div>
+<span class="section-eyebrow">Organização do acervo</span>
+<h2 class="modal-title mt-1" id="newTaxonomyTitle">
+                Criar Nova Categoria
+              </h2>
+</div>
+<button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<form id="newTaxonomyForm">
+<div class="modal-body">
+<p class="small text-secondary" id="newTaxonomyDescription">
+                Cadastre um novo grupo para catalogação.
+              </p>
+<div class="mb-3">
+<label class="form-label" for="modal-input-nome">Nome <span class="text-danger">*</span></label><input class="form-control" id="modal-input-nome" placeholder="Informe o nome" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="modal-input-desc">Descrição (opcional)</label><textarea class="form-control" id="modal-input-desc" placeholder="Descreva o escopo ou a finalidade" rows="3"></textarea>
+</div>
+<div class="mb-2">
+<label class="form-label" for="modal-input-image">URL da imagem da capa (opcional)</label><input class="form-control" id="modal-input-image" type="url" maxlength="500" placeholder="https://...">
+<div class="form-text">A capa poderá ser alterada depois na tela de edição da categoria ou coleção.</div>
+</div>
+<img id="taxonomyImagePreview" class="taxonomy-cover-preview" src="/assets/img/sem-imagem.svg" alt="Pré-visualização da capa">
+</div>
+<div class="modal-footer">
+<button class="btn btn-light" data-bs-dismiss="modal" type="button">
+                Cancelar</button><button class="btn btn-primary" type="submit">
+<i class="bi bi-check2 me-1"></i>Criar
+              </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div aria-hidden="true" aria-labelledby="registerSuccessTitle" class="modal fade" id="registerSuccessModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-sm">
+<div class="modal-content">
+<div class="modal-body text-center py-4">
+<div class="success-icon"><i class="bi bi-check2"></i></div>
+<h2 class="modal-title mb-2" id="registerSuccessTitle">
+              Cadastro concluído
+            </h2>
+<p class="small text-secondary mb-3">
+              O item foi salvo no banco de dados e associado à coleção selecionada.
+            </p>
+<button class="btn btn-primary" data-bs-dismiss="modal" type="button">
+              Entendi
+            </button>
+</div>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="footer-inner d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+<div>
+<strong class="text-primary">Acervo Nacional</strong><span class="mx-2">—</span>Preservação do Patrimônio Histórico
+          Brasileiro
+        </div>
+<div class="footer-links">
+<a href="#">Normativas Técnicas</a><a href="#">Guia de Preservação</a><a href="#">Suporte Curatorial</a>
+</div>
+</div>
+</footer>
+<script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/item-form.js"></script>
+<script src="../js/cadastro/cadastro-peca.js"></script>
+</body>
+</html>

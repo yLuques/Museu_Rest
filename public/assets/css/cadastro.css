@@ -1,0 +1,37 @@
+.register-page { max-width: 1600px; padding-top: 31px; padding-bottom: 95px; }
+.register-heading .page-title { margin-top: 10px; margin-bottom: 5px; font-family: 'Inter', sans-serif; font-size: 27px; font-weight: 800; letter-spacing: -.045em; }
+.register-heading .page-lead { max-width: 760px; }
+.register-actions { align-self: center; }
+.register-divider { margin: 24px 0 30px; border-color: #dfe5f0; opacity: 1; }
+.media-panel, .location-form-panel, .taxonomy-panel, .general-data-panel { padding: 22px 24px; }
+.panel-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; padding-bottom: 12px; border-bottom: 1px solid #edf0f6; }
+.panel-title-row h2 { margin: 0; color: var(--acervo-azul-escuro); font-size: 14px; font-weight: 800; }
+.panel-title-row h2 i { color: var(--acervo-dourado); }
+.upload-preview { position: relative; display: flex; align-items: center; justify-content: center; min-height: 260px; overflow: hidden; border: 1px dashed #cfd7e8; border-radius: 12px; background: #f5f7fb; }
+.upload-preview img { display: block; width: 100%; max-height: 280px; object-fit: contain; }
+.upload-overlay { position: absolute; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; padding: 14px; background: linear-gradient(transparent, rgba(255,255,255,.92)); }
+.upload-overlay .btn { border: 1px solid #d8e0ef; color: var(--acervo-azul); }
+.upload-help { max-width: 330px; margin: 15px auto 0; color: #818da3; font-size: 11px; line-height: 1.7; text-align: center; }
+.location-form-panel { padding-bottom: 19px; }
+.location-form-panel .panel-title-row { margin-bottom: 13px; border-bottom: 0; }
+.taxonomy-panel { padding-top: 20px; padding-bottom: 20px; }
+.taxonomy-panel .btn-link { color: var(--acervo-azul); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.general-data-panel { padding-top: 21px; }
+.general-data-panel .panel-title-row { margin-bottom: 18px; }
+.general-data-panel .form-label { color: var(--acervo-azul-escuro); }
+.description-field { min-height: 92px; }
+.success-icon { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto 15px; border-radius: 50%; background: #eaf8f3; color: #0b8a66; font-size: 27px; }
+#newTaxonomyModal .modal-body .form-label { text-transform: none; letter-spacing: 0; }
+@media (max-width: 767.98px) {
+  .register-page { padding-top: 24px; padding-bottom: 48px; }
+  .register-heading .page-title { font-size: 25px; }
+  .register-actions { width: 100%; }
+  .register-actions .btn { flex: 1; }
+  .register-divider { margin: 20px 0; }
+  .media-panel, .location-form-panel, .taxonomy-panel, .general-data-panel { padding: 18px 16px; }
+  .upload-preview { min-height: 220px; }
+}
+
+
+/* Pré-visualização de imagens de capa no modal de criação rápida. */
+.taxonomy-cover-preview { display: block; width: 100%; max-width: 280px; height: 150px; object-fit: cover; border: 1px solid #e3e8f1; border-radius: 10px; background: #f1f4fa; }
